@@ -1,0 +1,38 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# runtime data and logs
+data/
+logs/
+artifacts/
+*.pid
+*.log
+
+# python / node
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
