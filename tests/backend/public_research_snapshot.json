@@ -1,0 +1,226 @@
+{
+  "evidence": {
+    "raw_health": {
+      "checked_at_utc": "2026-10-02T06:49:05.869140Z",
+      "genesis_utc": "2026-09-09T20:00:00Z",
+      "last_capture_at": "2026-10-02T06:49:05.864042Z",
+      "next_open_ms": 1790923740000,
+      "schema": "pfv-v5-health/v1",
+      "sequence": 32329,
+      "start_receipt_present": true,
+      "status": "PASS"
+    },
+    "audit": {
+      "automatic_trading": false,
+      "capture_count": 32327,
+      "errors": [],
+      "first_capture_at": "2026-09-09T20:02:52.866209Z",
+      "generated_at_utc": "2026-10-02T06:47:19.546581Z",
+      "historical_backfill": false,
+      "interval_counts": {
+        "15m": 2155,
+        "1d": 22,
+        "1h": 538,
+        "1m": 32327,
+        "4h": 134,
+        "5m": 6465
+      },
+      "last_capture_at": "2026-10-02T06:47:10.619483Z",
+      "next_expected_open_ms": 1790923620000,
+      "production_change": "NO_PRODUCTION_CHANGE",
+      "schema": "pfv-v5-audit/v1",
+      "status": "PASS"
+    },
+    "pfv": {
+      "automatic_trading": false,
+      "b1_sample_count": 53,
+      "b2_sample_count": 35,
+      "checkpoints": {
+        "A": {
+          "b1_at_checkpoint": 30,
+          "b2_at_checkpoint": 16,
+          "path": "derived/checkpoints/checkpoint_A.json",
+          "status": "WRITTEN_VALIDATED"
+        },
+        "B": {
+          "b1_current": 53,
+          "status": "WAITING_THRESHOLD",
+          "threshold": 60
+        },
+        "C": {
+          "b1_current": 53,
+          "status": "WAITING_THRESHOLD",
+          "threshold": 100
+        }
+      },
+      "complete_24h_count": 81,
+      "deterministic_rebuild_from_raw": true,
+      "genesis_ms": 1788984000000,
+      "historical_backfill": false,
+      "last_raw_observed_at_utc": "2026-10-02T00:19:06.517221Z",
+      "last_raw_open_ms": 1790900280000,
+      "lookahead_status": "PASS",
+      "pending_count": 7,
+      "point_metrics": {
+        "B1": {
+          "complete_24h": 49,
+          "continuation": {
+            "1": 0.32653061224489793,
+            "12": 0.3469387755102041,
+            "24": 0.3673469387755102,
+            "4": 0.3469387755102041
+          },
+          "false_break_rate": 0.6326530612244898,
+          "mean_forward_return": {
+            "1": 0.000663227901575438,
+            "12": 0.003872214546355809,
+            "24": 0.005928434506842366,
+            "4": 0.001732599052984753
+          },
+          "pending": 4,
+          "triggered": 53
+        },
+        "B2": {
+          "complete_24h": 32,
+          "continuation": {
+            "1": 0.375,
+            "12": 0.4375,
+            "24": 0.46875,
+            "4": 0.4375
+          },
+          "false_break_rate": 0.53125,
+          "mean_forward_return": {
+            "1": -0.0005115525283983539,
+            "12": 0.0036306456287002555,
+            "24": 0.003978257442848184,
+            "4": 0.0006332421734533694
+          },
+          "pending": 3,
+          "triggered": 35
+        }
+      },
+      "production_change": "NO_PRODUCTION_CHANGE",
+      "protocol_change": "NONE",
+      "raw_capture_count": 31939,
+      "raw_source_mode": "READ_ONLY",
+      "schema": "pfv-v5-derived-summary/v1",
+      "status": "PASS"
+    },
+    "p2": {
+      "automatic_trading": false,
+      "checkpoints": {
+        "100": {
+          "status": "REVALIDATED",
+          "threshold": 100
+        },
+        "1000": {
+          "current": 725,
+          "status": "WAITING_THRESHOLD",
+          "threshold": 1000
+        },
+        "300": {
+          "status": "REVALIDATED",
+          "threshold": 300
+        }
+      },
+      "experiment_id": "BTC_PHASE2_MINIMAL_V1_20260923",
+      "genesis_ms": 1790184600000,
+      "grid_count": 821,
+      "historical_backfill": false,
+      "linked_v5_events": {
+        "b1_sample_count": 53,
+        "b2_sample_count": 35,
+        "complete_24h_count": 81,
+        "status": "PASS"
+      },
+      "mature_24h_count": 725,
+      "production_change": "NO_PRODUCTION_CHANGE",
+      "raw_copy_bytes": 0,
+      "schema": "phase2-minimal-summary/v1",
+      "sources": {
+        "FREQTRADE_SHADOW_V1": {
+          "directional_mature_count": 239,
+          "grid_count": 821,
+          "horizons": {
+            "1": {
+              "directional_accuracy": 0.40425531914893614,
+              "mean_direction_adjusted_return": -0.0006100294110148039,
+              "median_direction_adjusted_return": -0.0006384314706671668,
+              "sample_count": 282
+            },
+            "12": {
+              "directional_accuracy": 0.32684824902723736,
+              "mean_direction_adjusted_return": -0.0026781842957313015,
+              "median_direction_adjusted_return": -0.00318766843453,
+              "sample_count": 257
+            },
+            "24": {
+              "directional_accuracy": 0.17154811715481172,
+              "mean_direction_adjusted_return": -0.0072814612113375745,
+              "median_direction_adjusted_return": -0.00637011890967365,
+              "sample_count": 239
+            },
+            "4": {
+              "directional_accuracy": 0.3978494623655914,
+              "mean_direction_adjusted_return": -0.0021622641329877646,
+              "median_direction_adjusted_return": -0.0015121649220435351,
+              "sample_count": 279
+            }
+          },
+          "mature_24h_count": 725,
+          "signal_coverage": 0.3296551724137931,
+          "state_counts": {
+            "LONG": 143,
+            "SHORT": 143,
+            "WAIT": 535
+          }
+        },
+        "SIMPLE_TREND_V2_V5_NATIVE": {
+          "directional_mature_count": 69,
+          "grid_count": 821,
+          "horizons": {
+            "1": {
+              "directional_accuracy": 0.4122137404580153,
+              "mean_direction_adjusted_return": -0.0005912623174383644,
+              "median_direction_adjusted_return": -0.0006711520811644167,
+              "sample_count": 131
+            },
+            "12": {
+              "directional_accuracy": 0.5161290322580645,
+              "mean_direction_adjusted_return": 0.00013201403889403961,
+              "median_direction_adjusted_return": 0.00020374415420110203,
+              "sample_count": 93
+            },
+            "24": {
+              "directional_accuracy": 0.15942028985507245,
+              "mean_direction_adjusted_return": -0.011645741102855293,
+              "median_direction_adjusted_return": -0.016062428065659606,
+              "sample_count": 69
+            },
+            "4": {
+              "directional_accuracy": 0.5378151260504201,
+              "mean_direction_adjusted_return": 0.0004146606336860112,
+              "median_direction_adjusted_return": 0.000741769440046891,
+              "sample_count": 119
+            }
+          },
+          "mature_24h_count": 725,
+          "signal_coverage": 0.09517241379310344,
+          "state_counts": {
+            "LONG": 135,
+            "WAIT": 686
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    "p2_health": {
+      "automatic_trading": false,
+      "checked_at_utc": "2026-10-02T06:40:08.575886Z",
+      "grid_count": 821,
+      "mature_24h_count": 725,
+      "production_change": "NO_PRODUCTION_CHANGE",
+      "status": "PASS"
+    }
+  }
+}

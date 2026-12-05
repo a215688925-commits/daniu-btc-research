@@ -1,0 +1,20 @@
+# Example systemd unit. Copy, edit the placeholders, then:
+#   sudo cp deploy/example.service /etc/systemd/system/btc-dashboard.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now btc-dashboard
+[Unit]
+Description=BTC read-only dashboard (example)
+After=network.target
+
+[Service]
+Type=simple
+User=<service-user>
+WorkingDirectory=<path-to-repo>/backend/command_center
+EnvironmentFile=<path-to-repo>/.env
+ExecStart=/usr/bin/python3 -m uvicorn app:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

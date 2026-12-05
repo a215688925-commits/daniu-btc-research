@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d141e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>DANIU BTC · 状态与证据</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css?v=evidence-20261027">
+</head>
+<body>
+  <div id="offlineBanner" class="offline-banner hidden" role="status">当前离线 · 实时数据不可用</div>
+  <div id="login" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">₿</span><span>DANIU BTC<small>只读决策看板</small></span></div>
+      <h1>看清状态，心中有数。</h1>
+      <p class="muted">仓位、止损、机会、系统，一眼看清。</p>
+      <label for="username">用户名</label><input id="username" autocomplete="username" placeholder="admin" required>
+      <label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required>
+      <button id="loginSubmit" type="submit" class="primary">进入看板 <span aria-hidden="true">→</span></button>
+      <p id="loginError" class="error" role="alert"></p>
+      <p class="login-note">仅供查看，不会自动下单<small>READ ONLY · NO AUTO TRADING</small></p>
+    </form>
+  </div>
+  <main id="dashboard" class="hidden">
+    <div id="simulationBanner" class="notice hidden" role="status">SIMULATION · 合成演示数据，与真实账户、市场和收益无关</div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">₿</span><span>DANIU BTC<small>只读决策看板</small></span></div>
+      <div class="quote topbar-quote"><span>比特币参考价 <small>BTCUSD_PERP</small></span><strong id="price">—</strong></div>
+      <button id="refresh" class="quiet refresh-button" aria-label="读取最新缓存快照">更新快照 <span aria-hidden="true">↻</span></button>
+    </header>
+    <nav class="tabs" aria-label="看板页面">
+      <button data-tab="home" class="active" aria-current="page" aria-controls="tab-home"><span aria-hidden="true">◈</span>首页</button>
+      <button data-tab="market" aria-controls="tab-market"><span aria-hidden="true">⌁</span>市场</button>
+      <button data-tab="trades" aria-controls="tab-trades"><span aria-hidden="true">▤</span>仓位与日志</button>
+      <button data-tab="v5" aria-controls="tab-v5"><span aria-hidden="true">◷</span>V5 研究</button>
+      <button data-tab="system" aria-controls="tab-system"><span aria-hidden="true">⊙</span>系统</button>
+    </nav>
+    <div id="dataError" class="notice danger hidden" role="alert"></div>
+    <section id="tab-home" class="tab active" aria-labelledby="homeTitle">
+      <div class="home-hero">
+        <div class="hero-copy"><p class="eyebrow">BTCUSD_PERP · 人工决策辅助</p><h1 id="homeTitle">先确认，再判断。</h1><p>看清状态、证据与缺项。研究结果不代表可交易机会。</p></div>
+        <div class="hero-data">
+          <div class="quote"><span>比特币参考价 <small>BTCUSD_PERP</small></span><strong id="heroPrice">—</strong></div>
+          <div class="hero-status"><span id="overall" class="badge tone-warn">正在读取</span><span id="updated">等待首次更新</span></div>
+          <span class="hero-readonly">READ ONLY · NO AUTO TRADING</span>
+        </div>
+      </div>
+      <div id="priority" class="notice"><span class="notice-mark" aria-hidden="true">!</span><div><strong id="priorityTitle">正在核对当前状态</strong><p id="priorityText">请等待最新数据。</p></div></div>
+      <div class="summary-grid">
+        <article id="positionCard" class="summary-card">
+          <div class="card-heading"><span>01 · 当前仓位</span><span aria-hidden="true">◈</span></div>
+          <div id="positionMain" class="summary-value">待确认</div><div id="positionRaw" class="raw"></div>
+          <p id="positionMeta" class="card-copy">正在读取账户信息</p>
+          <button class="card-link" data-tab="trades">查看仓位 <span aria-hidden="true">↗</span></button>
+        </article>
+        <article id="riskCard" class="summary-card">
+          <div class="card-heading"><span>02 · 止损保护</span><span aria-hidden="true">◇</span></div>
+          <div id="riskMain" class="summary-value">待确认</div><div id="riskRaw" class="raw"></div>
+          <p id="riskMeta" class="card-copy">正在核对保护止损</p>
+          <button class="card-link" data-tab="trades">查看保护详情 <span aria-hidden="true">↗</span></button>
+        </article>
+        <article id="opportunityCard" class="summary-card">
+          <div class="card-heading"><span>03 · 交易机会</span><span aria-hidden="true">⌁</span></div>
+          <div id="oppMain" class="summary-value">待确认</div><div id="oppRaw" class="raw"></div>
+          <p id="oppMeta" class="card-copy">正在读取最新决策</p>
+          <button class="card-link" data-tab="trades">查看决策依据 <span aria-hidden="true">↗</span></button>
+        </article>
+        <article id="systemCard" class="summary-card">
+          <div class="card-heading"><span>04 · 系统状态</span><span aria-hidden="true">⊙</span></div>
+          <div id="systemMain" class="summary-value">待确认</div><div id="systemRaw" class="raw"></div>
+          <p id="systemMeta" class="card-copy">正在检查服务状态</p>
+          <button class="card-link" data-tab="system">查看系统详情 <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+      <article class="panel evidence-panel" aria-labelledby="evidenceTitle"><div class="section-heading"><div><p class="eyebrow">来源分别核验</p><h2 id="evidenceTitle">这份快照能说明什么</h2></div><span class="muted small">页面更新 ≠ 数据采集</span></div><div id="dataEvidence" class="evidence-grid" role="status">正在读取各项来源时间；尚不能确认当前状态。</div><p class="muted small">缺少来源或时间时保留“待确认”；只读显示不代表交易许可。</p></article>
+      <article class="panel"><h2>策略验证状态</h2><p class="notice">当前暂无通过本轮准入验证的新策略交易建议；研究中，保持手动审核。</p><p class="empty">原V1.2日志与风险提醒保留；服务正常不代表策略已经盈利。</p></article>
+      <article class="panel"><h2>账户与挂单（范围分别确认）</h2><div id="accountSummary">账户数据未确认</div><details><summary>查看数据时间与范围</summary><div id="accountTimes">时间未确认</div></details></article>
+      <div class="home-bottom"><div><h2>当前关注</h2><div id="attentionList" class="attention-list"></div></div><p class="home-note">系统连通状态、仓位保护与交易机会分别展示。<br>机会来自最新 V1.2 决策日志，需人工复核。</p></div>
+    </section>
+    <section id="tab-market" class="tab" aria-labelledby="marketTitle">
+      <div class="page-heading"><div><p class="eyebrow">行情观察</p><h1 id="marketTitle">市场与趋势</h1></div></div>
+      <article class="panel"><div class="section-heading"><h2>多周期方向</h2><div id="regime"></div></div><p class="muted">这是市场结构的展示提示，不替代 V1.2 的市场状态判断。</p><div id="marketTable" class="timeframe-grid"></div></article>
+    </section>
+    <section id="tab-trades" class="tab" aria-labelledby="tradesTitle">
+      <div class="page-heading"><div><p class="eyebrow">账户与决策记录</p><h1 id="tradesTitle">仓位与日志</h1></div></div>
+      <div class="detail-grid"><article class="panel"><h2>当前仓位</h2><div id="tradePosition"></div></article><article class="panel"><h2>止损与风险提示</h2><div id="riskDetail"></div></article></div>
+      <article class="panel"><div class="section-heading"><h2>最新 V1.2 决策</h2><div id="decisionStatus"></div></div><div id="decisionDetail"></div></article>
+      <article class="panel"><div class="section-heading"><h2>近 7 天决策与交易</h2><span class="muted small">交易日志摘要 <small class="raw">7 DAY JOURNAL</small></span></div><div id="review"></div></article>
+    </section>
+    <section id="tab-v5" class="tab" aria-labelledby="v5Title">
+      <div class="page-heading"><div><p class="eyebrow">独立研究观察</p><h1 id="v5Title">V5 研究进度</h1></div><span class="badge tone-neutral">研究中，不用于自动交易</span></div>
+      <article class="panel"><h2>研究证据索引</h2><div id="researchSources"><p class="empty">正在读取证据索引。研究不构成交易许可。</p></div></article>
+      <article class="panel"><h2>现货四组探索 · 未准入</h2><div id="developmentReview"></div></article>
+      <article class="panel"><h2>采集与样本</h2><div id="v5Detail"></div></article>
+      <article class="panel"><div class="section-heading"><h2>Phase 2 Minimal · 方向研究</h2><span class="badge tone-neutral">V5 真源 · 确定性重建 · 不下单</span></div><div id="shadowDetail"></div></article>
+      <article class="panel"><div class="section-heading"><h2>Phase 2 V1 · 封存档案</h2><span class="badge tone-warn">永久封存 <small class="raw">SEALED_FAILED</small></span></div><div id="shadowV1Archive"></div></article>
+    </section>
+    <section id="tab-system" class="tab" aria-labelledby="systemTitle">
+      <div class="page-heading"><div><p class="eyebrow">运行状态与排障</p><h1 id="systemTitle">系统状态</h1></div></div>
+      <article class="panel"><h2>服务与数据来源</h2><div id="healthGrid" class="health-grid"></div><p class="muted small">通知“已配置”仅表示已设置通道，不代表已验证送达。</p></article>
+      <article class="panel"><h2>只读安全边界</h2><div id="safety"></div></article>
+      <article class="panel"><h2>最近系统记录</h2><div id="events"></div></article>
+      <article class="panel actions"><div><h2>通知与账户</h2><p class="muted small">点击测试会向已配置的手机通道发送一条通知。</p></div><button id="installApp" class="quiet hidden">安装 DANIU BTC</button><button id="testNotify" class="quiet">测试手机通知</button><button id="logout" class="quiet">退出登录</button><p id="actionStatus" role="status"></p></article>
+    </section>
+    <footer><span>页面状态来自当前只读数据源</span><span>只读查看 · 不自动下单 <small>READ ONLY · NO AUTO TRADING</small></span></footer>
+  </main>
+  <script src="/evidence.js?v=evidence-20261027"></script>
+  <script src="/app.js?v=evidence-20261027"></script>
+</body>
+</html>

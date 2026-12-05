@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080f1c">
+  <title>DANIU BTC · 决策工作台</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="DANIU BTC 总览"><span class="brand-icon" aria-hidden="true">D.</span><span>DANIU BTC<small>DECISION TERMINAL</small></span></a>
+      <p class="sidebar-copy">读懂市场的层次。<br>守住每一次判断的边界。</p>
+      <nav class="navigation" aria-label="工作台导航">
+        <button class="nav-button active" data-view="overview" data-page="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">◫</span><span>总览</span></button>
+        <button class="nav-button" data-view="market" data-page="market"><span class="nav-icon" aria-hidden="true">⌁</span><span>市场</span></button>
+        <button class="nav-button" data-view="planner" data-page="planner"><span class="nav-icon" aria-hidden="true">▤</span><span>计划沙盘</span></button>
+        <button class="nav-button" data-view="research" data-page="research"><span class="nav-icon" aria-hidden="true">◈</span><span>研究</span></button>
+        <button class="nav-button" data-view="drafts" data-page="drafts"><span class="nav-icon" aria-hidden="true">▱</span><span>本地草案</span></button>
+        <button class="nav-button" data-view="health" data-page="health"><span class="nav-icon" aria-hidden="true">◎</span><span>数据健康</span></button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span>独立工作台 · 未接入生产<small>人工推演 / 不执行交易<br>仅 Binance COIN-M BTCUSD_PERP</small></div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <div><span class="breadcrumb">我的工作台 / <span id="current-page">总览</span></span><div id="context-status" class="context-status">未接入 · 暂无当前数据</div></div>
+        <div class="top-actions"><label class="button quiet" for="snapshot-file">导入快照<input id="snapshot-file" class="file-input" type="file" accept=".json,application/json" aria-label="导入快照JSON，最大500KB"></label><button id="load-demo" class="button primary">加载合成演示</button></div>
+      </header>
+      <div id="simulationBanner" class="simulation-banner hidden" role="status"><strong>SIMULATION · 合成演示</strong><span>所有行情、仓位和余额均为虚构示例，不能用于交易判断。</span></div>
+      <div id="importBanner" class="import-banner hidden" role="status"><strong>未验证来源 · 手工导入</strong><span>文件内容未经核实，不代表实时行情、当前账户或交易许可。</span></div>
+      <div id="data-controls" class="data-actions hidden"><label id="scenario-control" for="scenario-select">演示场景 <select id="scenario-select"><option value="normal">正常来源</option><option value="stale">来源过期</option><option value="missing">来源缺失</option><option value="error">来源错误</option></select></label><span id="snapshot-time" class="muted"></span><button id="clear-data" class="button quiet small">清除载入数据</button></div>
+      <p id="import-error" class="form-error hidden" role="alert"></p>
+
+      <section id="page-overview" class="page active" aria-labelledby="overview-title">
+        <div class="page-heading"><div><p class="eyebrow">EVIDENCE BEFORE EVERY DECISION</p><h1 id="overview-title">看清市场。<span class="title-accent">掌握判断。</span></h1><p class="page-copy">把行情、来源与风险放在同一张工作台上。每一步，都有依据。</p></div><span id="overview-badge" class="status-pill unknown">未接入</span></div>
+        <div class="hero-panel"><div class="hero-copy"><span class="section-kicker">BTCUSD_PERP <span class="contract-tag">COIN-M</span></span><span class="hero-label">REFERENCE PRICE / 参考价</span><div id="overview-price" class="hero-number">等待数据</div><p id="overview-price-note">没有载入行情，不推测价格或趋势。</p><div class="hero-boundary"><strong>只读观察 · 手工推演</strong><span>数据与计算都不构成新增风险许可。</span></div><button class="button primary" data-go="planner">进入计划沙盘 <span aria-hidden="true">↗</span></button></div><div class="hero-aside"><div id="overview-comparison" class="ema-comparison hero-comparison"></div></div></div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">WHAT WE KNOW</p><h2>当前数据能说明什么</h2></div><button class="button quiet small" data-go="health">查看来源</button></div><div id="overview-facts" class="key-value"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>人工下一步</h2></div></div><div id="next-steps" class="step-list"></div></article>
+          <article class="panel span-2"><div class="panel-heading"><div><p class="eyebrow">EVIDENCE FIRST</p><h2>六类依据，各自确认</h2></div><span id="fresh-count" class="muted">尚无当前来源</span></div><div id="source-summary" class="source-grid"></div></article>
+        </div>
+      </section>
+
+      <section id="page-market" class="page" aria-labelledby="market-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">OBSERVE THE MARKET</p><h1 id="market-title">市场观察</h1><p class="page-copy">同一份快照里的多周期指标。机械比较帮助阅读，不替代 V1.2 状态判断。</p></div><span id="market-status" class="status-pill unknown">行情待确认</span></div>
+        <article class="panel"><div class="panel-heading"><div><span class="section-kicker">参考价</span><strong id="market-price" class="reference-price">—</strong></div><div id="market-source" class="muted"></div></div><div id="ema-comparison" class="ema-comparison"></div><div id="timeframe-grid" class="timeframe-grid"></div></article>
+        <article id="signal-detail" class="panel"><div class="panel-heading"><div><p class="eyebrow">TRACE THE OBSERVATION</p><h2>决策记录与原始依据</h2></div><button id="use-observation" class="button quiet" disabled>带着这条观察去推演 ↗</button></div><div id="signal-content"></div></article>
+        <article class="panel"><div class="chart-empty"><span aria-hidden="true">⌁</span><div><h2>这里只展示可追溯的指标</h2><p>当前快照不含 K 线历史，无法绘制真实走势图。EMA200 距离仅是收盘价与均线的算术比较，不代表买卖信号。</p></div></div></article>
+      </section>
+
+      <section id="page-planner" class="page" aria-labelledby="planner-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">HYPOTHESIS, NOT AN ORDER</p><h1 id="planner-title">计划沙盘</h1><p class="page-copy">先写清假设，再看逆合约风险。所有输入由你填写，计算结果不会下单。</p></div><button id="load-plan-example" class="button quiet">载入合成假设</button></div>
+        <div class="notice warning"><strong>SIMULATION · 人工假设</strong><span>沙盘不读取真实账户。计算通过不等于策略确认、保护有效或交易许可。2× 是杠杆上限，不是目标。</span></div>
+        <div class="planner-layout">
+          <article class="panel"><div class="panel-heading"><h2>01 / 填写计划假设</h2><span class="muted">必填项带 *</span></div>
+            <form id="planner-form" novalidate>
+              <div class="form-grid">
+                <label class="field wide" for="symbol"><span>合约</span><input id="symbol" name="symbol" value="BTCUSD_PERP" readonly><small>仅 Binance COIN-M 逆合约；不是 USDT-M。</small></label>
+                <label class="field" for="direction"><span>方向 *</span><select id="direction" name="direction" required><option value="">请选择</option><option value="LONG">做多假设</option><option value="SHORT">做空假设</option></select></label>
+                <label class="field" for="stage"><span>风险阶段 *</span><select id="stage" name="stage" required><option value="">请选择</option><option value="LIVE_VALIDATION">前 20 个真实风险单元</option><option value="NORMAL">正常阶段</option></select></label>
+                <label class="field wide" for="regime"><span>人工假设市场状态 *</span><select id="regime" name="regime" required><option value="">请选择</option><option value="BEAR_REGIME">熊市状态</option><option value="NEUTRAL_REGIME">中性市场</option><option value="BULL_REGIME_CANDIDATE">牛市候选</option><option value="BULL_REGIME_CONFIRMED">牛市已确认</option><option value="BULL_CORRECTION">牛市修正</option></select><small>这是人工输入，不是本页根据指标推导的结论。</small></label>
+                <label class="field" for="equity_btc"><span>假设权益 BTC *</span><input id="equity_btc" name="equity_btc" inputmode="decimal" placeholder="填写 BTC 数量" required></label>
+                <label class="field" for="current_open_risk_btc"><span>已有开放风险 BTC *</span><input id="current_open_risk_btc" name="current_open_risk_btc" inputmode="decimal" placeholder="无风险也需明确填 0" required></label>
+                <label class="field" for="quantity"><span>计划合约张数 *</span><input id="quantity" name="quantity" inputmode="numeric" placeholder="填写非负整数" required></label>
+                <label class="field" for="contract_size_usd"><span>每张面值 USD *</span><input id="contract_size_usd" name="contract_size_usd" inputmode="decimal" placeholder="按合约元数据确认" required></label>
+                <label class="field" for="entry_price"><span>假设入场价 USD *</span><input id="entry_price" name="entry_price" inputmode="decimal" placeholder="填写价格" required></label>
+                <label class="field" for="stop_price"><span>假设止损价 USD *</span><input id="stop_price" name="stop_price" inputmode="decimal" placeholder="填写价格" required></label>
+                <label class="field wide" for="target_price"><span>假设目标价 USD · 可选</span><input id="target_price" name="target_price" inputmode="decimal" placeholder="留空则不计算目标盈亏比"></label>
+              </div>
+              <p class="form-help">未填写不等于零。面值需按合约元数据人工确认，权益和已有风险需独立确认。沙盘不计算强平价，也不检查信号确认、真实连亏、日内亏损或交易所止损资格。费用和资金费未计入；0 / 10 / 25 bps 仅为止损滑点示例。</p>
+              <button id="calculate-plan" class="button primary" type="submit">计算风险与情景 →</button>
+              <div id="plan-validation" class="form-error" role="alert"></div>
+            </form>
+          </article>
+          <div class="stack"><article class="panel result-card"><div class="panel-heading"><h2>02 / 查看风险边界</h2><span class="chip">SIMULATION</span></div><div id="plan-result" aria-live="polite"><div class="empty-state"><span aria-hidden="true">▤</span><h3>先把假设写完整</h3><p>权益、合约数量、入场与止损明确后，才会显示计算结果。</p></div></div></article>
+          <article class="panel"><div class="panel-heading"><h2>03 / 留下本地草案</h2></div><label class="field" for="draft-title"><span>草案标题 *</span><input id="draft-title" maxlength="80" placeholder="例如：等待回踩后的人工假设"></label><label class="field" for="draft-note"><span>人工观察与待确认事项</span><textarea id="draft-note" class="notes-input" maxlength="4000" rows="4" placeholder="记录你的依据、反例与仍需核对的信息。"></textarea></label><p class="form-help">仅保存人工输入和计算摘要到此浏览器。它不是实盘交易日志，不会保存快照或账户原文。</p><button id="save-draft" class="button primary" disabled>保存本地草案</button><p id="draft-save-status" class="form-error" role="status"></p></article></div>
+        </div>
+      </section>
+
+      <section id="page-research" class="page" aria-labelledby="research-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">KEEP THE EVIDENCE</p><h1 id="research-title">研究与资格</h1><p class="page-copy">保留失败结果，区分研究进展与实盘资格。以下链接指向固定仓库版本。</p></div><span class="status-pill unknown">没有新增准入结论</span></div>
+        <div class="notice warning"><strong>研究不等于实盘</strong><span>样本数、方向准确率、费用前参考收益和模拟收益，均不能直接转成交易建议。历史实验不在此页面重跑。</span></div>
+        <div id="research-grid" class="research-grid"></div>
+        <article class="panel"><div class="panel-heading"><h2>阅读结果前，先过这三道检查</h2></div><div class="step-list"><div class="step-item"><span>01</span><div><h3>样本与窗口</h3><p>同一批交易的不同资金分配不是独立样本；重叠 24h 网格不能当作独立交易。</p></div></div><div class="step-item"><span>02</span><div><h3>成本与资格</h3><p>历史扣费币种、元数据、精确资金费与标记价缺口，应留在结论旁边。</p></div></div><div class="step-item"><span>03</span><div><h3>冻结与保留集</h3><p>保留封存失败和未开放年份；不为获得较好结果改变规则或再次运行。</p></div></div></div></article>
+      </section>
+
+      <section id="page-drafts" class="page" aria-labelledby="drafts-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">A RECORD OF YOUR THINKING</p><h1 id="drafts-title">本地草案</h1><p class="page-copy">记录计划假设与人工观察，让之后的复核有迹可循。</p></div><button id="export-drafts" class="button quiet">导出 JSON</button></div>
+        <div class="notice"><strong>只在此浏览器保存</strong><span>这些是模拟计划草案，不是成交记录。清理浏览器数据可能删除草案；需要保留时请导出。</span></div>
+        <p id="drafts-error" class="form-error" role="alert"></p><div id="draft-list" class="draft-grid"></div>
+      </section>
+
+      <section id="page-health" class="page" aria-labelledby="health-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">TRACE EVERY CLAIM</p><h1 id="health-title">数据健康</h1><p class="page-copy">每种数据独立核对来源、观察时间与显示有效期。页面载入时间不替代采集时间。</p></div><span id="health-badge" class="status-pill unknown">未接入</span></div>
+        <article class="panel"><div class="panel-heading"><h2>来源清单</h2><span id="health-receipt" class="muted">尚未载入快照</span></div><div id="evidence-list" class="source-grid"></div></article>
+        <article class="panel"><div class="panel-heading"><h2>怎样理解这里的状态</h2></div><div class="key-value"><div class="key-value-row"><span>来源时间有效</span><p>只说明所载入来源的时间满足其显示规则；不证明内容真实或允许交易。</p></div><div class="key-value-row"><span>过期 / 缺失 / 错误</span><p>相应数值隐藏为待确认。账户服务正常不能补齐余额、仓位、订单或行情证据。</p></div><div class="key-value-row"><span>手工导入</span><p>最多 500 KB 的 JSON 留在当前页面内处理，不上传。刷新或清除后需要重新载入。</p></div><div class="key-value-row"><span>研究历史资料</span><p>固定版本的历史研究资料单独展示，不能借页面刷新变成最新研究或实盘状态。</p></div></div></article>
+      </section>
+      <footer class="workspace-footer"><span>人工判断始终在你手中。</span><span>本地候选 · 无账户连接 · 无交易执行</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="../dashboard/static/evidence.js"></script>
+  <script src="./planner.js"></script>
+  <script src="./drafts.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

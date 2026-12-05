@@ -1,0 +1,41 @@
+{
+  "frozen_at_utc": "2026-10-02T14:44:22+00:00",
+  "primary_card_sha256": "2e98a6676bd2ee039e02140a5223e5b57649c562b3e149a4ab020e07e6c04f4e",
+  "status": "FROZEN_BTCUSDT_SPOT_PRIMARY_ONLY",
+  "source_years": [
+    2021,
+    2022
+  ],
+  "initial_usdt": "2600",
+  "fee_each_leg_quote_equivalent": "0.001",
+  "slippage_each_leg": "0.0005",
+  "active_sleeve_planned_risk": "0.0025",
+  "hybrid_initial_fraction": "0.5",
+  "warmup_4h_bars": 180,
+  "bar_hours": 4,
+  "pivot_left_bars": 2,
+  "pivot_right_bars": 2,
+  "pullback_subsequent_bars": 6,
+  "availability_minutes": 1,
+  "response_minutes": 15,
+  "intent_ttl_minutes": 60,
+  "preferred_start_utc": "2021-01-31T00:17:00+00:00",
+  "source_only_window_policy_if_gaps": "After all 24 archives are acquired and audited, select the longest contiguous minute run (ties earliest), align complete UTC4h bars, reserve 180 warmup bars; common first execution is next4h boundary plus17min; do not bridge gaps or inspect returns to select the window. Parent explicitly authorized a usable common warmup/window.",
+  "usdt_assumed_usd": "1",
+  "idle_cash_return": "0",
+  "current_rule_sensitivity": {
+    "tick": "0.01",
+    "qty_step": "0.00001",
+    "min_qty": "0.00001",
+    "min_notional": "5",
+    "market_max_qty": "120.74349320"
+  },
+  "historical_rules_verified": false,
+  "actual_fee_asset_verified": false,
+  "short_backup_frozen": false,
+  "eth_in_scope": false,
+  "formal_eligible": false,
+  "validation_performance": "NOT_OPENED",
+  "holdout_performance": "NOT_OPENED",
+  "production_authorized": false
+}
